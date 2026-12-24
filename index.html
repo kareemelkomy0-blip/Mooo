@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 ✨ موووو</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #141c33;
+      --card-2: #1b2542;
+      --gold: #f5c542;
+      --pink: #ff7eb6;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #182240 0%, var(--bg) 65%);
+      color: var(--text);
+      padding: 24px 16px 60px;
+      overflow-x: hidden;
+    }
+
+    /* شاشة البداية - تفضل لحد الضغط على كمّلي */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, #222c52 0%, #070b16 80%);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-msg {
+      font-size: clamp(1.6rem, 6vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(245, 197, 66, 0.35), 0 0 42px rgba(255, 126, 182, 0.25);
+      max-width: 720px;
+      margin: 0 0 26px;
+    }
+    .splash-btn {
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #0b1020;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 30px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 126, 182, 0.3);
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* المحتوى الرئيسي مخفي لحد الضغط على كمّلي */
+    .wrap {
+      display: none;
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .wrap.show {
+      display: block;
+      animation: fadeUp 0.6s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header { text-align: center; margin-bottom: 28px; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 4vw, 2.3rem);
+      color: var(--gold);
+    }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 1rem; }
+
+    .countdown-box {
+      background: rgba(20, 28, 51, 0.88);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 20px;
+      padding: 18px 14px;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.4);
+    }
+    .countdown-title {
+      color: var(--pink);
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .unit {
+      background: var(--card-2);
+      border-radius: 14px;
+      padding: 10px 6px;
+      border: 1px solid rgba(255, 126, 182, 0.25);
+    }
+    .num {
+      display: block;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .lbl { font-size: 0.8rem; color: var(--muted); }
+    .celebrate-btn {
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #0b1020;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .month-card {
+      background: linear-gradient(180deg, var(--card), var(--card-2));
+      border: 1px solid rgba(245, 197, 66, 0.22);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #0f1629;
+      overflow: hidden;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .content { padding: 14px 16px 18px; }
+    .month-name {
+      font-weight: 700;
+      color: var(--pink);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .note {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    footer.ending {
+      margin-top: 34px;
+      padding: 24px 20px;
+      text-align: center;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(20, 28, 51, 0.95), rgba(27, 37, 66, 0.95));
+      border: 1px solid rgba(245, 197, 66, 0.38);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+    }
+    .ending-text {
+      margin: 0;
+      font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.75;
+      color: var(--gold);
+      text-shadow: 0 0 22px rgba(255, 126, 182, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <p class="splash-msg">كل سنة وكل لحظة وإنتِ جمبي ومعايا يا موووو ❤️</p>
+    <button class="splash-btn" id="enterBtn" type="button">كمّلي</button>
+  </div>
+
+  <canvas id="fireworksCanvas"></canvas>
+
+  <div class="wrap" id="mainContent">
+    <header>
+      <h1>العد التنازلي لدخول السنة الجديدة ✨</h1>
+      <p class="sub">ذكرياتنا سوا في كل شهر يا أحلى حاجة في حياتي ❤️</p>
+
+      <div class="countdown-box">
+        <div class="countdown-title" id="countdownLabel">فاضل قد إيه على 2027؟</div>
+        <div class="timer">
+          <div class="unit"><span class="num" id="days">00</span><span class="lbl">يوم</span></div>
+          <div class="unit"><span class="num" id="hours">00</span><span class="lbl">ساعة</span></div>
+          <div class="unit"><span class="num" id="minutes">00</span><span class="lbl">دقيقة</span></div>
+          <div class="unit"><span class="num" id="seconds">00</span><span class="lbl">ثانية</span></div>
+        </div>
+        <button class="celebrate-btn" id="burstBtn" type="button">فرقع صواريخ 🎆</button>
+      </div>
+    </header>
+
+    <main class="grid" id="monthsGrid"></main>
+
+    <footer class="ending">
+      <p class="ending-text">وجودك جمبي حاجه بقت اجبارى مش اختيارى بحبك كل لحظه اكتر من الى قبلها ربنا يخليكى لقلبى ولحياتى يا حبيبه كريم</p>
+    </footer>
+  </div>
+
+  <script>
+    const months = [
+      { month: "يناير", img: "IMG_0002.jpeg", note: "أول ما مسكت إيدك حسيت إن الدنيا كلها بقت في إيدي." },
+      { month: "فبراير", img: "IMG_9868.jpeg", note: "السقعة كانت بتعدي هوا طول ما إنتِ مدفياني بضحكتك." },
+      { month: "مارس", img: "IMG_9796.jpeg", note: "أي مشوار معاكي بيبقى أحلى من ألف خروجة." },
+      { month: "أبريل", img: "IMG_9702.jpeg", note: "بصتك ليا في المراية بتخليني أنسى أنا كنت داخل أعمل إيه." },
+      { month: "مايو", img: "CC77DEC5-AD46-4F9E-84F0-0306B334F5A7.jpeg", note: "قعدتك بس بتشيل من على قلبي جبال." },
+      { month: "يونيو", img: "IMG_9554.jpeg", note: "أكتر حاجة بحبها إن حتى سكوتنا سوا مريح." },
+      { month: "يوليو", img: "IMG_9363.jpeg", note: "ضحكتك دي أكتر نعمة ربنا رزقني بيها." },
+      { month: "أغسطس", img: "IMG_9323.jpeg", note: "حتى في ثواني الأسانسير ببقى مبسوط إنك معايا." },
+      { month: "سبتمبر", img: "IMG_9301.jpeg", note: "النور كان حلو بس إنتِ اللي منورة المكان كله." },
+      { month: "أكتوبر", img: "IMG_9107.jpeg", note: "بعد أي يوم يهد الحيل، كلمتين منك بيرجعوني زي الفل." },
+      { month: "نوفمبر", img: "IMG_8249.jpeg", note: "بالليل ومعاكِ بحس إن مفيش أي حاجة ناقصاني." },
+      { month: "ديسمبر", img: "IMG_7667.jpeg", note: "قفلنا السنة وإنتِ حبيبتي، وهنفتح 2027 وإنتِ عمري كله." }
+    ];
+
+    const grid = document.getElementById("monthsGrid");
+    grid.innerHTML = months.map(m => `
+      <article class="month-card">
+        <div class="photo-box">
+          <img src="./${m.img}" alt="${m.month}" loading="lazy" />
+        </div>
+        <div class="content">
+          <div class="month-name">${m.month}</div>
+          <p class="note">${m.note}</p>
+        </div>
+      </article>
+    `).join("");
+
+    // العداد التنازلي لدخول 2027
+    const targetDate = new Date("2027-01-01T00:00:00").getTime();
+    let autoCelebrated = false;
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("countdownLabel").textContent = "دخلت 2027 وإنتِ معايا يا موووو 🎆";
+        if (!autoCelebrated) {
+          autoCelebrated = true;
+          triggerFireworksBurst(18);
+        }
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("days").textContent = String(d).padStart(2, "0");
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // صواريخ وألعاب نارية
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    let rockets = [];
+    let sparks = [];
+    const palette = ["#f5c542", "#ff7eb6", "#38bdf8", "#a78bfa", "#fb7185", "#fde047"];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function launchRocket() {
+      rockets.push({
+        x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+        y: canvas.height,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: -(Math.random() * 5.5 + 8.5),
+        targetY: Math.random() * canvas.height * 0.4 + 70,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+
+    function explode(x, y, color) {
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 4.5 + 1.5;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.018 + 0.012,
+          color: Math.random() > 0.25 ? color : "#ffffff"
+        });
+      }
+    }
+
+    function triggerFireworksBurst(count = 8) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(launchRocket, i * 180);
+      }
+    }
+
+    document.getElementById("burstBtn").addEventListener("click", () => triggerFireworksBurst(10));
+
+    // فتح العد التنازلي والصور فقط بعد الضغط على كمّلي
+    const splash = document.getElementById("splash");
+    const mainContent = document.getElementById("mainContent");
+
+    document.getElementById("enterBtn").addEventListener("click", () => {
+      splash.classList.add("hide");
+      mainContent.classList.add("show");
+      triggerFireworksBurst(10);
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      rockets = rockets.filter(r => {
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.12;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy >= 0) {
+          explode(r.x, r.y, r.color);
+          return false;
+        }
+        return true;
+      });
+
+      sparks = sparks.filter(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) return false;
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+        return true;
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
