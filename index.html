@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 ✨ موووو</title>
+  <style>
+    :root {
+      --bg: #12060c;
+      --card: #240b16;
+      --card-2: #361020;
+      --gold: #f6cf74;
+      --champagne: #fff0cc;
+      --pink: #ff8fb9;
+      --pine: #195c48;
+      --crimson: #be123c;
+      --ruby: #881337;
+      --text: #fff7f9;
+      --muted: #f3c8d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(190, 18, 60, 0.42) 0%, transparent 56%),
+        radial-gradient(circle at 85% 22%, rgba(225, 29, 72, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 14% 72%, rgba(25, 92, 72, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(246, 207, 116, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #270713 0%, var(--bg) 72%);
+      color: var(--text);
+      padding: 68px 16px 76px;
+      overflow-x: hidden;
+    }
+
+    /* شاشة كلمة السر */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(190, 18, 60, 0.38) 0%, rgba(14, 5, 10, 0.98) 74%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #lockScreen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      padding: 32px 24px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(92, 12, 34, 0.94), rgba(26, 7, 16, 0.97));
+      border: 1.5px solid rgba(246, 207, 116, 0.65);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 32px rgba(190, 18, 60, 0.3);
+    }
+    .lock-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(25, 92, 72, 0.35);
+      border: 1px solid rgba(246, 207, 116, 0.4);
+      margin-bottom: 12px;
+    }
+    .lock-en-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--gold);
+      direction: ltr;
+      letter-spacing: 0.4px;
+    }
+    .lock-title {
+      margin: 0 0 8px;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--champagne);
+    }
+    .lock-sub {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .lock-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(246, 207, 116, 0.52);
+      background: rgba(12, 4, 8, 0.8);
+      color: var(--champagne);
+      font-size: 1.05rem;
+      text-align: center;
+      direction: rtl;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .lock-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(246, 207, 116, 0.18);
+    }
+    .lock-btn {
+      width: 100%;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(246, 207, 116, 0.85);
+      background: linear-gradient(135deg, #e11d48, #be123c 55%, var(--gold));
+      color: var(--champagne);
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+    }
+    .lock-error {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fda4af;
+    }
+    .shake {
+      animation: shakeX 0.35s ease;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* شاشة البالونات التفاعلية */
+    #balloonsStage {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(190, 18, 60, 0.34) 0%, rgba(18, 6, 12, 0.97) 75%);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    #balloonsStage.active { display: flex; }
+    #balloonsStage.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .balloons-hint {
+      color: var(--champagne);
+      font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+      font-weight: 800;
+      margin: 0 0 28px;
+      text-shadow: 0 0 20px rgba(246, 207, 116, 0.25);
+    }
+    .balloons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 24px;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .balloon-slot {
+      position: relative;
+      width: 155px;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .balloon-btn {
+      position: relative;
+      width: 122px;
+      height: 150px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      animation: floatBalloon 2.8s ease-in-out infinite;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .balloon-slot:nth-child(2) .balloon-btn { animation-delay: 0.45s; }
+    .balloon-slot:nth-child(3) .balloon-btn { animation-delay: 0.9s; }
+    @keyframes floatBalloon {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    .balloon-body {
+      width: 100%;
+      height: 126px;
+      border-radius: 50% 50% 46% 46% / 55% 55% 42% 42%;
+      border: 1.5px solid rgba(246, 207, 116, 0.65);
+      box-shadow: inset -14px -18px 28px rgba(0, 0, 0, 0.35), 0 14px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne);
+      font-weight: 800;
+      font-size: 1.65rem;
+    }
+    .balloon-slot[data-idx="0"] .balloon-body { background: radial-gradient(circle at 35% 28%, #fb7185, #be123c 72%); }
+    .balloon-slot[data-idx="1"] .balloon-body { background: radial-gradient(circle at 35% 28%, #f6cf74, #b45309 78%); color: #240711; }
+    .balloon-slot[data-idx="2"] .balloon-body { background: radial-gradient(circle at 35% 28%, #f43f5e, #881337 76%); }
+    .balloon-knot {
+      width: 0;
+      height: 0;
+      margin: -2px auto 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 10px solid #be123c;
+    }
+    .balloon-string {
+      width: 2px;
+      height: 36px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(246, 207, 116, 0.7), transparent);
+    }
+    .balloon-word {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(136, 19, 55, 0.94), rgba(25, 92, 72, 0.35));
+      border: 1.5px solid rgba(246, 207, 116, 0.78);
+      color: var(--champagne);
+      font-size: clamp(1.2rem, 3.6vw, 1.55rem);
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      animation: popWord 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .balloon-slot.popped .balloon-btn { display: none; }
+    .balloon-slot.popped .balloon-word { display: block; }
+    @keyframes popWord {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .enter-after-balloons {
+      display: none;
+      background: linear-gradient(135deg, #e11d48, #be123c 55%, var(--gold));
+      color: var(--champagne);
+      border: 1.5px solid rgba(246, 207, 116, 0.85);
+      border-radius: 999px;
+      padding: 12px 38px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(190, 18, 60, 0.45);
+    }
+    .enter-after-balloons.show {
+      display: inline-block;
+      animation: popWord 0.45s ease;
+    }
+
+    /* زينة أركان الكريسماس */
+    .corner-decor {
+      position: fixed;
+      width: 118px;
+      height: 118px;
+      pointer-events: none;
+      z-index: 42;
+      opacity: 0.92;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    }
+    .corner-decor.tl { top: 0; left: 0; }
+    .corner-decor.tr { top: 0; right: 0; transform: scaleX(-1); }
+    .corner-decor.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+    .corner-decor.br { bottom: 0; right: 0; transform: scale(-1); }
+
+    /* سلسلة أنوار مقوّسة أكتر */
+    .garland-wrap {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1160px, 100vw);
+      height: 64px;
+      pointer-events: none;
+      z-index: 45;
+    }
+    .garland-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .bulb-glow {
+      animation: softGlow 2.1s ease-in-out infinite alternate;
+    }
+    .bulb-glow:nth-child(odd) { animation-delay: 0.6s; }
+    .bulb-glow:nth-child(3n) { animation-delay: 1.2s; }
+    @keyframes softGlow {
+      from { opacity: 0.42; }
+      to   { opacity: 1; }
+    }
+
+    /* يافطة علوية حمراء ودهبية */
+    .top-sign {
+      position: fixed;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 46;
+      pointer-events: none;
+      padding: 7px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9f1239, #4c0519 65%, #881337);
+      border: 1.5px solid rgba(246, 207, 116, 0.88);
+      color: var(--champagne);
+      font-weight: 800;
+      font-size: clamp(0.95rem, 2.8vw, 1.22rem);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(225, 29, 72, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    #snowCanvas, #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snowCanvas { z-index: 1; }
+    #fireworksCanvas { z-index: 70; }
+
+    /* المحتوى الرئيسي */
+    .wrap {
+      display: none;
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 30px auto 0;
+    }
+    .wrap.show {
+      display: block;
+      animation: fadeUp 0.65s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header { text-align: center; margin-bottom: 30px; }
+    .season-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(190, 18, 60, 0.35), rgba(25, 92, 72, 0.25));
+      border: 1px solid rgba(246, 207, 116, 0.48);
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      backdrop-filter: blur(6px);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 4vw, 2.38rem);
+      color: var(--champagne);
+      font-weight: 800;
+      text-shadow: 0 4px 20px rgba(190, 18, 60, 0.35);
+    }
+    .sub { color: var(--muted); margin: 0 0 20px; font-size: 1.02rem; }
+
+    .countdown-box {
+      position: relative;
+      background: linear-gradient(180deg, rgba(92, 12, 34, 0.92), rgba(29, 8, 17, 0.96));
+      border: 1.5px solid rgba(246, 207, 116, 0.48);
+      border-radius: 26px;
+      padding: 24px 16px 20px;
+      max-width: 590px;
+      margin: 0 auto 32px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), 0 0 32px rgba(190, 18, 60, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .countdown-box::before {
+      content: "🎀";
+      position: absolute;
+      top: -17px;
+      right: 24px;
+      font-size: 1.65rem;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+    .countdown-box::after {
+      content: "🎄";
+      position: absolute;
+      top: -16px;
+      left: 24px;
+      font-size: 1.55rem;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+    .countdown-title {
+      color: var(--champagne);
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 1.04rem;
+    }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .unit {
+      background: rgba(18, 5, 11, 0.72);
+      border-radius: 16px;
+      padding: 12px 6px;
+      border: 1px solid rgba(246, 207, 116, 0.34);
+    }
+    .num {
+      display: block;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .together-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(246, 207, 116, 0.32);
+    }
+    .together-title {
+      color: var(--champagne);
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .celebrate-btn, .music-btn {
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .celebrate-btn {
+      background: linear-gradient(135deg, #e11d48, var(--gold));
+      color: #16050b;
+      border: 0;
+    }
+    .music-btn {
+      background: rgba(159, 18, 57, 0.35);
+      color: var(--champagne);
+      border: 1px solid rgba(246, 207, 116, 0.48);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 26px;
+    }
+    .month-card {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.03) 0 8px,
+          transparent 8px 16px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.14) 0 8px,
+          transparent 8px 16px
+        ),
+        linear-gradient(180deg, #5a0b1e, #2a0611);
+      border: 1.5px solid rgba(246, 207, 116, 0.45);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 0 20px rgba(190, 18, 60, 0.18);
+      display: flex;
+      flex-direction: column;
+    }
+    .month-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18px;
+      right: 18px;
+      height: 5px;
+      border-radius: 0 0 999px 999px;
+      background: linear-gradient(90deg, var(--crimson), var(--gold), var(--pine), var(--gold), var(--crimson));
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ظرف كريسماس + برواز دانتيل كريمي مُسنّن كبير */
+    .photo-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5.25;
+      padding: 16px;
+      background: transparent;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+      perspective: 950px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lace-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 8px 8px, #5a0b1e 6.5px, transparent 7px) 0 0 / 16px 16px,
+        linear-gradient(165deg, #f7efe0 0%, #ede0c8 100%);
+      border-radius: 10px;
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 2px rgba(173, 142, 102, 0.35);
+      display: flex;
+    }
+    .lace-frame::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 2px dashed rgba(145, 114, 76, 0.42);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .lace-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #18070e;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transform: scale(1.04) translateY(10px);
+      transition: opacity 0.65s ease 0.25s, transform 0.7s ease 0.25s;
+    }
+    .month-card.open .photo-box img {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .envelope-cover {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(246, 207, 116, 0.2), transparent 62%),
+        linear-gradient(165deg, #7f102d 0%, #4c0719 56%, #240610 100%);
+      border-bottom: 1.5px solid rgba(246, 207, 116, 0.45);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.35s;
+      transform-origin: top center;
+      z-index: 2;
+    }
+    .envelope-cover::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 53%;
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.55), rgba(246, 207, 116, 0.14));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1.5px solid rgba(246, 207, 116, 0.42);
+      pointer-events: none;
+    }
+    .envelope-frame {
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(246, 207, 116, 0.42);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .month-card.open .envelope-cover {
+      transform: rotateX(-135deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      background: radial-gradient(circle at 35% 30%, #e11d48, #6b0c25 78%);
+      border: 2px solid rgba(246, 207, 116, 0.92);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.18);
+      margin-bottom: 14px;
+      transition: transform 0.5s ease;
+    }
+    .month-card.open .wax-seal {
+      transform: translateY(-42px) scale(1.2) rotate(12deg);
+    }
+
+    .tap-btn {
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(135deg, var(--gold), #e7b54a);
+      color: #1c050d;
+      border-radius: 999px;
+      padding: 8px 24px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+    }
+    .tap-month {
+      position: relative;
+      z-index: 3;
+      margin-top: 8px;
+      color: var(--champagne);
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+
+    .content { padding: 14px 18px 20px; text-align: center; }
+    .month-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--champagne);
+      font-size: 1.24rem;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    .note {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    footer.ending {
+      margin-top: 40px;
+      padding: 30px 22px;
+      text-align: center;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(136, 19, 55, 0.92), rgba(25, 92, 72, 0.35));
+      border: 1.5px solid rgba(246, 207, 116, 0.55);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), 0 0 26px rgba(190, 18, 60, 0.25);
+    }
+    .ending-line {
+      width: 92px;
+      height: 3px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg, transparent, var(--gold), #fb7185, var(--gold), transparent);
+    }
+    .ending-text {
+      margin: 0;
+      font-size: clamp(1.15rem, 3.6vw, 1.52rem);
+      font-weight: 800;
+      line-height: 1.8;
+      color: var(--champagne);
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="./song.m4a" loop preload="metadata"></audio>
+
+  <!-- شاشة كلمة السر -->
+  <div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockEnTitle">
+    <form class="lock-card" id="lockForm">
+      <div class="lock-badge">🎄 Private Gift · 2027</div>
+      <h1 class="lock-en-title" id="lockEnTitle">Happy New Year My Queen</h1>
+      <h2 class="lock-title">كلمة السر</h2>
+      <p class="lock-sub">المفاجأة مش هتفتح غير بكلمة السر الخاصة بـ موووو ❤️</p>
+      <input
+        class="lock-input"
+        id="passInput"
+        type="password"
+        autocomplete="current-password"
+        placeholder="اكتبي كلمة السر هنا"
+        required
+      />
+      <button class="lock-btn" type="submit">افتحي المفاجأة</button>
+      <div class="lock-error" id="lockError" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <!-- شاشة البالونات التفاعلية -->
+  <section id="balloonsStage" aria-label="فرقعي البالونات">
+    <p class="balloons-hint">اضغطي على البالونات بالترتيب عشان تفرقع 🎈</p>
+    <div class="balloons-row" id="balloonsRow">
+      <div class="balloon-slot" data-idx="0">
+        <button class="balloon-btn" type="button" aria-label="فرقعي البلونة الأولى">
+          <div class="balloon-body">🎈</div>
+          <div class="balloon-knot"></div>
+          <div class="balloon-string"></div>
+        </button>
+        <div class="balloon-word">بحبك</div>
+      </div>
+      <div class="balloon-slot" data-idx="1">
+        <button class="balloon-btn" type="button" aria-label="فرقعي البلونة الثانية">
+          <div class="balloon-body">🎈</div>
+          <div class="balloon-knot"></div>
+          <div class="balloon-string"></div>
+        </button>
+        <div class="balloon-word">يا أحلى</div>
+      </div>
+      <div class="balloon-slot" data-idx="2">
+        <button class="balloon-btn" type="button" aria-label="فرقعي البلونة الثالثة">
+          <div class="balloon-body">🎈</div>
+          <div class="balloon-knot"></div>
+          <div class="balloon-string"></div>
+        </button>
+        <div class="balloon-word">حاجة في حياتي</div>
+      </div>
+    </div>
+    <button class="enter-after-balloons" id="enterAfterBalloons" type="button">دخول الصور ❤️</button>
+  </section>
+
+  <!-- زينة أركان الكريسماس -->
+  <svg class="corner-decor tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M0 0 Q56 12 105 62" stroke="#195c48" stroke-width="10" stroke-linecap="round" />
+    <path d="M0 0 Q38 42 58 106" stroke="#124737" stroke-width="9" stroke-linecap="round" />
+    <circle cx="44" cy="24" r="8" fill="#e11d48" />
+    <circle cx="76" cy="44" r="7" fill="#f6cf74" />
+    <circle cx="26" cy="64" r="7" fill="#fb7185" />
+    <circle cx="48" cy="84" r="6" fill="#f6cf74" />
+  </svg>
+  <svg class="corner-decor tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M0 0 Q56 12 105 62" stroke="#195c48" stroke-width="10" stroke-linecap="round" />
+    <path d="M0 0 Q38 42 58 106" stroke="#124737" stroke-width="9" stroke-linecap="round" />
+    <circle cx="44" cy="24" r="8" fill="#e11d48" />
+    <circle cx="76" cy="44" r="7" fill="#f6cf74" />
+    <circle cx="26" cy="64" r="7" fill="#fb7185" />
+    <circle cx="48" cy="84" r="6" fill="#f6cf74" />
+  </svg>
+  <svg class="corner-decor bl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M0 0 Q56 12 105 62" stroke="#195c48" stroke-width="10" stroke-linecap="round" />
+    <circle cx="44" cy="24" r="8" fill="#e11d48" />
+    <circle cx="76" cy="44" r="7" fill="#f6cf74" />
+  </svg>
+  <svg class="corner-decor br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <path d="M0 0 Q56 12 105 62" stroke="#195c48" stroke-width="10" stroke-linecap="round" />
+    <circle cx="44" cy="24" r="8" fill="#e11d48" />
+    <circle cx="76" cy="44" r="7" fill="#f6cf74" />
+  </svg>
+
+  <div class="garland-wrap" aria-hidden="true">
+    <svg viewBox="0 0 1160 64" fill="none">
+      <path d="M0 6 Q96 48 193 8 T386 8 T579 8 T772 8 T965 8 T1160 6" stroke="rgba(246,207,116,0.48)" stroke-width="2.2" />
+      <g class="bulb-glow">
+        <circle cx="96" cy="28" r="6.8" fill="#e11d48" />
+        <circle cx="289" cy="28" r="6.8" fill="#f6cf74" />
+        <circle cx="482" cy="28" r="6.8" fill="#fb7185" />
+        <circle cx="675" cy="28" r="6.8" fill="#e11d48" />
+        <circle cx="868" cy="28" r="6.8" fill="#f6cf74" />
+        <circle cx="1061" cy="28" r="6.8" fill="#e11d48" />
+      </g>
+      <g class="bulb-glow">
+        <circle cx="193" cy="13" r="5.5" fill="#f6cf74" />
+        <circle cx="386" cy="13" r="5.5" fill="#e11d48" />
+        <circle cx="579" cy="13" r="5.5" fill="#34d399" />
+        <circle cx="772" cy="13" r="5.5" fill="#fb7185" />
+        <circle cx="965" cy="13" r="5.5" fill="#f6cf74" />
+      </g>
+    </svg>
+  </div>
+
+  <div class="top-sign" aria-hidden="true">🎄 بحبك يا موووو 🎀</div>
+
+  <canvas id="snowCanvas"></canvas>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <div class="wrap" id="mainContent">
+    <header>
+      <div class="season-tag">🎄 Merry Christmas &amp; 2027 🌹</div>
+      <h1>العد التنازلي لدخول السنة الجديدة</h1>
+      <p class="sub">ذكريات السنة دي سوا يا أحلى حاجة في حياتي ❤️</p>
+
+      <div class="countdown-box">
+        <div class="countdown-title" id="countdownLabel">فاضل قد إيه على 2027؟</div>
+        <div class="timer">
+          <div class="unit"><span class="num" id="days">00</span><span class="lbl">يوم</span></div>
+          <div class="unit"><span class="num" id="hours">00</span><span class="lbl">ساعة</span></div>
+          <div class="unit"><span class="num" id="minutes">00</span><span class="lbl">دقيقة</span></div>
+          <div class="unit"><span class="num" id="seconds">00</span><span class="lbl">ثانية</span></div>
+        </div>
+
+        <div class="together-box">
+          <div class="together-title">مع بعض من 10 يوليو ❤️</div>
+          <div class="timer">
+            <div class="unit"><span class="num" id="tDays">00</span><span class="lbl">يوم</span></div>
+            <div class="unit"><span class="num" id="tHours">00</span><span class="lbl">ساعة</span></div>
+            <div class="unit"><span class="num" id="tMinutes">00</span><span class="lbl">دقيقة</span></div>
+            <div class="unit"><span class="num" id="tSeconds">00</span><span class="lbl">ثانية</span></div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <button class="celebrate-btn" id="burstBtn" type="button">فرقع صواريخ</button>
+          <button class="music-btn" id="musicBtn" type="button">الكلام: إيقاف</button>
+          <button class="music-btn" id="softMusicBtn" type="button">الموسيقى الهادية: إيقاف</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid" id="monthsGrid"></main>
+
+    <footer class="ending">
+      <div class="ending-line"></div>
+      <p class="ending-text">وجودك جمبي حاجه بقت اجبارى مش اختيارى بحبك كل لحظه اكتر من الى قبلها ربنا يخليكى لقلبى ولحياتى يا حبيبه كريم ❤️</p>
+    </footer>
+  </div>
+
+  <script>
+    // التحقق من كلمة السر قبل إظهار شاشة البالونات
+    const REQUIRED_PASS = "بحبك";
+    const lockScreen = document.getElementById("lockScreen");
+    const lockForm = document.getElementById("lockForm");
+    const passInput = document.getElementById("passInput");
+    const lockError = document.getElementById("lockError");
+    const lockCard = lockForm.querySelector(".lock-card");
+    const balloonsStage = document.getElementById("balloonsStage");
+    const mainContent = document.getElementById("mainContent");
+
+    function normalizePass(val) {
+      return val.trim().replace(/\s+/g, " ");
+    }
+
+    lockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (normalizePass(passInput.value) === REQUIRED_PASS) {
+        lockError.textContent = "";
+        lockScreen.classList.add("unlocked");
+        balloonsStage.classList.add("active");
+        startSoftRomanceMusic();
+      } else {
+        lockError.textContent = "كلمة السر غلط، جرّبي تاني يا موووو";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        passInput.select();
+      }
+    });
+
+    // البالونات التفاعلية (بالترتيب: بحبك -> يا أحلى -> حاجة في حياتي)
+    const slots = Array.from(document.querySelectorAll(".balloon-slot"));
+    const enterAfterBalloons = document.getElementById("enterAfterBalloons");
+    let nextBalloonIdx = 0;
+
+    slots.forEach((slot) => {
+      const btn = slot.querySelector(".balloon-btn");
+      btn.addEventListener("click", () => {
+        const idx = Number(slot.dataset.idx);
+        if (idx !== nextBalloonIdx || slot.classList.contains("popped")) return;
+        slot.classList.add("popped");
+        nextBalloonIdx += 1;
+
+        const rect = btn.getBoundingClientRect();
+        explode(rect.left + rect.width / 2, rect.top + rect.height / 2, palette[idx % palette.length]);
+        triggerFireworksBurst(2);
+
+        if (nextBalloonIdx === slots.length) {
+          enterAfterBalloons.classList.add("show");
+        }
+      });
+    });
+
+    let siteOpened = false;
+    function openMainPhotos() {
+      if (siteOpened) return;
+      siteOpened = true;
+      balloonsStage.classList.add("hide");
+      setTimeout(() => {
+        balloonsStage.classList.remove("active");
+      }, 450);
+      mainContent.classList.add("show");
+      startSoftRomanceMusic();
+      bgMusic.play().then(updateMusicLabel).catch(() => {
+        if (musicAvailable) musicBtn.textContent = "الكلام: اضغط للتشغيل";
+      });
+      triggerFireworksBurst(10);
+    }
+
+    enterAfterBalloons.addEventListener("click", openMainPhotos);
+
+    const months = [
+      { month: "يناير", img: "IMG_0002.jpeg", note: "لما بمسك ايدك اكنى ملكت الدنيا كلها 😍" },
+      { month: "فبراير", img: "IMG_9868.jpeg", note: "صوتك وضحكتك وهزارك دفا ❤️" },
+      { month: "مارس", img: "IMG_9796.jpeg", note: "اى نزوله معاكى بتبقا احلى من الف خروجه 🫶🏼" },
+      { month: "أبريل", img: "IMG_9702.jpeg", note: "نظرة عنيكى بتسحرنى 🥰" },
+      { month: "مايو", img: "CC77DEC5-AD46-4F9E-84F0-0306B334F5A7.jpeg", note: "القاعده معاكى بتشيل من على قلبى هموم الدنيا كلها 😘" },
+      { month: "يونيو", img: "IMG_9554.jpeg", note: "نغشه وطعمه واحلى واحده فى الدنيا 😍" },
+      { month: "يوليو", img: "IMG_9363.jpeg", note: "ضحكتك دى نعمه ربنا رزقنى بيها ❤️" },
+      { month: "أغسطس", img: "IMG_9323.jpeg", note: "ببقا معاكى نسخه معموله ليكى انتى وبس 🫶🏼" },
+      { month: "سبتمبر", img: "IMG_9301.jpeg", note: "دايما منوره اى مكان بنروحو بروحك وجمالك 🥰" },
+      { month: "أكتوبر", img: "IMG_9107.jpeg", note: "بعد اى يوم طويل بسمع صوتك بيرجعنى زى الفل 😘" },
+      { month: "نوفمبر", img: "IMG_8249.jpeg", note: "معاكى ببقا اسعد واحد فى الدنيا 😍" },
+      { month: "ديسمبر", img: "IMG_7667.jpeg", note: "سنه عدت وانتى فيها حبيبتى وسنه جديده داخله وانتى عمرى كله" }
+    ];
+
+    const grid = document.getElementById("monthsGrid");
+    grid.innerHTML = months.map((m, idx) => `
+      <article class="month-card" data-idx="${idx}">
+        <div class="photo-box" role="button" tabindex="0" aria-label="اضغطي لفتح ظرف ${m.month}">
+          <div class="lace-frame">
+            <div class="lace-inner">
+              <img src="./${m.img}" alt="${m.month}" loading="lazy" />
+            </div>
+          </div>
+          <div class="envelope-cover">
+            <div class="envelope-frame"></div>
+            <div class="wax-seal" aria-hidden="true">🌹</div>
+            <span class="tap-btn">اضغطي</span>
+            <span class="tap-month">${m.month}</span>
+          </div>
+        </div>
+        <div class="content">
+          <div class="month-name">${m.month}</div>
+          <p class="note">${m.note}</p>
+        </div>
+      </article>
+    `).join("");
+
+    grid.querySelectorAll(".photo-box").forEach(box => {
+      const openCard = () => {
+        const card = box.closest(".month-card");
+        if (!card.classList.contains("open")) {
+          card.classList.add("open");
+          triggerFireworksBurst(2);
+        }
+      };
+      box.addEventListener("click", openCard);
+      box.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openCard();
+        }
+      });
+    });
+
+    // العداد التنازلي لدخول 2027 + العداد التصاعدي من 10 يوليو
+    const targetDate = new Date("2027-01-01T00:00:00").getTime();
+    const startTogetherDate = new Date("2026-07-10T00:00:00").getTime();
+    let autoCelebrated = false;
+
+    function fillUnits(diffMs, dId, hId, mId, sId) {
+      const safe = Math.max(0, diffMs);
+      const d = Math.floor(safe / (1000 * 60 * 60 * 24));
+      const h = Math.floor((safe / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((safe / (1000 * 60)) % 60);
+      const s = Math.floor((safe / 1000) % 60);
+      document.getElementById(dId).textContent = String(d).padStart(2, "0");
+      document.getElementById(hId).textContent = String(h).padStart(2, "0");
+      document.getElementById(mId).textContent = String(m).padStart(2, "0");
+      document.getElementById(sId).textContent = String(s).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        fillUnits(0, "days", "hours", "minutes", "seconds");
+        document.getElementById("countdownLabel").textContent = "دخلت 2027 وإنتِ معايا يا موووو";
+        if (!autoCelebrated) {
+          autoCelebrated = true;
+          triggerFireworksBurst(18);
+        }
+      } else {
+        fillUnits(diff, "days", "hours", "minutes", "seconds");
+      }
+      fillUnits(now - startTogetherDate, "tDays", "tHours", "tMinutes", "tSeconds");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // تساقط الثلج
+    const snowCanvas = document.getElementById("snowCanvas");
+    const snowCtx = snowCanvas.getContext("2d");
+    let flakes = [];
+
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      const count = Math.min(82, Math.floor(window.innerWidth / 15));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.5 + 1,
+        vy: Math.random() * 0.95 + 0.45,
+        vx: (Math.random() - 0.5) * 0.55,
+        alpha: Math.random() * 0.55 + 0.22
+      }));
+    }
+    initSnow();
+
+    // صواريخ وألعاب نارية
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+    let rockets = [];
+    let sparks = [];
+    const palette = ["#e11d48", "#f6cf74", "#fb7185", "#34d399", "#fff0cc"];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initSnow();
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    function launchRocket() {
+      rockets.push({
+        x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+        y: canvas.height,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: -(Math.random() * 5.5 + 8.5),
+        targetY: Math.random() * canvas.height * 0.4 + 70,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      });
+    }
+
+    function explode(x, y, color) {
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 4.5 + 1.5;
+        sparks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.018 + 0.012,
+          color: Math.random() > 0.25 ? color : "#ffffff"
+        });
+      }
+    }
+
+    function triggerFireworksBurst(count = 8) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(launchRocket, i * 180);
+      }
+    }
+
+    document.getElementById("burstBtn").addEventListener("click", () => triggerFireworksBurst(10));
+
+    // التحكم في الكلام المسجل مع حماية لو الملف لسه ماترفعش
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let musicAvailable = true;
+
+    bgMusic.addEventListener("error", () => {
+      musicAvailable = false;
+      musicBtn.textContent = "الكلام: غير متوفر";
+    });
+
+    function updateMusicLabel() {
+      if (!musicAvailable) return;
+      musicBtn.textContent = bgMusic.paused ? "الكلام: إيقاف" : "الكلام: شغال";
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (!musicAvailable) return;
+      if (bgMusic.paused) {
+        bgMusic.play().then(updateMusicLabel).catch(() => {
+          musicBtn.textContent = "الكلام: اضغط للتشغيل";
+        });
+      } else {
+        bgMusic.pause();
+        updateMusicLabel();
+      }
+    });
+
+    // موسيقى رومانسية هادية خفيفة جدًا (Web Audio API) عشان تبقى مريحة مع الكلام
+    const softMusicBtn = document.getElementById("softMusicBtn");
+    let audioCtx = null;
+    let softGain = null;
+    let softTimer = null;
+    let softPlaying = false;
+    const romanceNotes = [261.63, 329.63, 392.0, 493.88, 440.0, 392.0, 329.63, 349.23];
+    let noteStep = 0;
+
+    function playSoftChord() {
+      if (!audioCtx || !softPlaying) return;
+      const freq = romanceNotes[noteStep % romanceNotes.length];
+      noteStep += 1;
+
+      const osc = audioCtx.createOscillator();
+      const env = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      env.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      env.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.9);
+      env.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.4);
+
+      osc.connect(env);
+      env.connect(softGain);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 3.5);
+    }
+
+    function updateSoftMusicLabel() {
+      softMusicBtn.textContent = softPlaying ? "الموسيقى الهادية: شغالة" : "الموسيقى الهادية: إيقاف";
+    }
+
+    function startSoftRomanceMusic() {
+      if (softPlaying) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+        softGain = audioCtx.createGain();
+        softGain.gain.value = 0.35;
+        softGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      softPlaying = true;
+      updateSoftMusicLabel();
+      playSoftChord();
+      softTimer = setInterval(playSoftChord, 2600);
+    }
+
+    function stopSoftRomanceMusic() {
+      softPlaying = false;
+      clearInterval(softTimer);
+      softTimer = null;
+      updateSoftMusicLabel();
+    }
+
+    softMusicBtn.addEventListener("click", () => {
+      if (softPlaying) stopSoftRomanceMusic();
+      else startSoftRomanceMusic();
+    });
+
+    function animate() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      flakes.forEach(f => {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > snowCanvas.height) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+        if (f.x > snowCanvas.width) f.x = 0;
+        if (f.x < 0) f.x = snowCanvas.width;
+        snowCtx.save();
+        snowCtx.globalAlpha = f.alpha;
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = "#ffffff";
+        snowCtx.fill();
+        snowCtx.restore();
+      });
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      rockets = rockets.filter(r => {
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.12;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        if (r.y <= r.targetY || r.vy >= 0) {
+          explode(r.x, r.y, r.color);
+          return false;
+        }
+        return true;
+      });
+
+      sparks = sparks.filter(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) return false;
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+        return true;
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
